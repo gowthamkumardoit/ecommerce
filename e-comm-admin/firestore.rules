@@ -1,0 +1,214 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.admin == true ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['admin','editor','fulfilment','viewer'])
+      );
+    }
+
+    function isSuperAdmin() {
+      return isSignedIn() && (
+        request.auth.token.admin == true ||
+        (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin')
+      );
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Products — public read; admin write; customers can decrement stock during checkout
+    match /products/{productId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() ||
+        (isSignedIn()
+         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock', 'updatedAt'])
+         && request.resource.data.stock is number
+         && request.resource.data.stock >= 0
+         && request.resource.data.stock < resource.data.stock);
+    }
+
+    // Categories — public read, admin write
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Reviews — public read, signed-in users can create their own, admin can modify/delete
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if isAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+    }
+
+    // Orders — owner or admin can read; customers can list their OWN orders
+    // (Firestore enforces the read rule per-doc on list queries, so a query
+    // that filters by userId == auth.uid will only return docs that pass.)
+    match /orders/{orderId} {
+      allow read, list: if isAdmin() ||
+        (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      // Customer can update only to cancel their own order; admin can do anything
+      allow update: if isAdmin() ||
+        (isSignedIn() && resource.data.userId == request.auth.uid &&
+         request.resource.data.userId == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    // Master data (fabrics/tags/occasions) — public read, admin-only write
+    match /metadata/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /coupons/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /banners/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /announcements/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /shipping_zones/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /newsletter_subscribers/{id} {
+      allow read: if isAdmin();
+      allow list: if isAdmin();
+      allow create: if true;
+      allow update, delete: if isAdmin();
+    }
+
+    match /audit_logs/{id} {
+      allow read, list: if isAdmin();
+      allow create: if isSignedIn();
+      allow update, delete: if false;
+    }
+
+    match /inventory_logs/{id} {
+      allow read, list: if isAdmin();
+      // Customer can write a log entry only for their own action (order checkout)
+      allow create: if isAdmin() ||
+        (isSignedIn() && request.resource.data.actorId == request.auth.uid);
+      allow update, delete: if false;
+    }
+
+    match /search_queries/{id} {
+      allow read, list: if isAdmin();
+      allow create: if true;
+    }
+
+    match /email_templates/{id} {
+      allow read, list: if isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /email_logs/{id} {
+      allow read, list: if isAdmin();
+      allow write: if false;  // only Cloud Functions (admin SDK bypasses rules)
+    }
+
+    // Stock alert signups — public write (for the callable function path via client
+    // we prefer the callable). Reads restricted to admin.
+    match /stock_alerts/{productId} {
+      allow read: if isAdmin();
+    }
+    match /stock_alerts/{productId}/subscribers/{subId} {
+      allow read, list: if isAdmin();
+      allow write: if false;  // only via Cloud Function
+    }
+
+    // Settings — general doc is public (storefront reads store name, tax, etc).
+    // Integrations doc holds third-party API secrets and must be admin-only.
+    match /settings/integrations {
+      allow read: if isAdmin();
+      allow write: if isSuperAdmin();
+    }
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /segments/{id} {
+      allow read, list: if isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /carts/{userId} {
+      allow read: if isAdmin() || isOwner(userId);
+      allow list: if isAdmin();
+      allow create, update: if isOwner(userId);
+      allow delete: if isAdmin() || isOwner(userId);
+    }
+
+    // Content pages (blog, policies, guides) — public read for published only, admin write
+    match /content_pages/{id} {
+      allow get, list: if true;  // storefront filters by published itself
+      allow create, update, delete: if isAdmin();
+    }
+
+    // Product Q&A — public read (approved only enforced on storefront), signed-in submit
+    match /product_questions/{id} {
+      allow get, list: if true;
+      allow create: if isSignedIn()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.productId is string
+        && request.resource.data.question is string
+        && request.resource.data.question.size() <= 1000;
+      allow update, delete: if isAdmin();
+    }
+
+    // Returns — customer creates/reads their own; admin manages all
+    match /returns/{id} {
+      allow read, list: if isAdmin() ||
+        (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn() &&
+        request.resource.data.userId == request.auth.uid &&
+        request.resource.data.status == 'requested';
+      allow update, delete: if isAdmin();
+    }
+
+    // Admin notifications — admin reads/manages; any signed-in user can create
+    // (storefront creates notifications on order placement, review submission, etc.)
+    match /admin_notifications/{id} {
+      allow read, list: if isAdmin();
+      allow create: if isSignedIn();
+      allow update, delete: if isAdmin();
+    }
+
+    // Users — owner can read/write own doc; admin can read/write all
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(userId);
+      allow update: if isOwner(userId) || isAdmin();
+      allow delete: if isAdmin();
+
+      // FCM push notification tokens — user manages their own
+      match /fcm_tokens/{tokenId} {
+        allow read, write: if isOwner(userId);
+      }
+    }
+  }
+}

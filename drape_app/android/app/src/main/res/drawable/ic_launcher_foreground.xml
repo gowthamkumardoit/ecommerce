@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Outer gold medallion ring (safe zone ~54±36) -->
+    <group android:translateX="54" android:translateY="54">
+        <!-- Outer ornamental circle (thin) -->
+        <path android:pathData="M0,-30 A30,30 0 1 1 0,30 A30,30 0 1 1 0,-30 Z"
+              android:strokeColor="#D4A843"
+              android:strokeWidth="1.0"
+              android:fillColor="#00000000"
+              android:strokeAlpha="0.7"/>
+
+        <!-- Inner decorative ring -->
+        <path android:pathData="M0,-26 A26,26 0 1 1 0,26 A26,26 0 1 1 0,-26 Z"
+              android:strokeColor="#D4A843"
+              android:strokeWidth="0.5"
+              android:fillColor="#00000000"
+              android:strokeAlpha="0.9"/>
+
+        <!-- Top fleur-de-lis dot -->
+        <path android:pathData="M0,-32 A1.6,1.6 0 1 1 0,-28.8 A1.6,1.6 0 1 1 0,-32 Z"
+              android:fillColor="#D4A843"/>
+        <!-- Right dot -->
+        <path android:pathData="M32,0 A1.6,1.6 0 1 1 28.8,0 A1.6,1.6 0 1 1 32,0 Z"
+              android:fillColor="#D4A843"/>
+        <!-- Bottom dot -->
+        <path android:pathData="M0,32 A1.6,1.6 0 1 1 0,28.8 A1.6,1.6 0 1 1 0,32 Z"
+              android:fillColor="#D4A843"/>
+        <!-- Left dot -->
+        <path android:pathData="M-32,0 A1.6,1.6 0 1 1 -28.8,0 A1.6,1.6 0 1 1 -32,0 Z"
+              android:fillColor="#D4A843"/>
+
+        <!-- The "D" serif letter (using evenOdd fill to cut inner opening) -->
+        <path
+            android:fillColor="#F5E4BA"
+            android:fillType="evenOdd"
+            android:pathData="M-13,-20 L-13,-17 L-10,-17 L-10,17 L-13,17 L-13,20 L5,20 C14,20 19,14 19,0 C19,-14 14,-20 5,-20 Z M-5,-15 L5,-15 C11,-15 14,-11 14,0 C14,11 11,15 5,15 L-5,15 Z"/>
+
+        <!-- Left serif flourish top -->
+        <path android:pathData="M-15,-20 L-8,-20 L-8,-17 L-15,-17 Z"
+              android:fillColor="#F5E4BA"/>
+        <!-- Left serif flourish bottom -->
+        <path android:pathData="M-15,17 L-8,17 L-8,20 L-15,20 Z"
+              android:fillColor="#F5E4BA"/>
+
+        <!-- Small inner accent crown on top of D -->
+        <path android:pathData="M-2,-24 L0,-22 L2,-24 L1,-21 L-1,-21 Z"
+              android:fillColor="#D4A843"/>
+    </group>
+</vector>

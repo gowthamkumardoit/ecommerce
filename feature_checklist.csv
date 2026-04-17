@@ -1,0 +1,315 @@
+Surface,Category,Feature,Status,Notes
+Storefront,Authentication,Email/Password Sign In,Done,Firebase Auth
+Storefront,Authentication,Email/Password Sign Up,Done,Account creation with profile
+Storefront,Authentication,Google OAuth,Done,Sign in with Google
+Storefront,Authentication,Phone OTP Authentication,Done,Firebase Phone Sign-in
+Storefront,Authentication,Guest/Anonymous Checkout,Done,Anonymous sign-in option
+Storefront,Authentication,Role-Based Access Control,Done,Admin vs customer roles
+Storefront,Products,Product Listing with Filters,Done,Category / fabric / color / price range
+Storefront,Products,Product Detail Page,Done,Slug-based routing with full info
+Storefront,Products,Product Image Gallery + Zoom,Done,Multiple images with hover zoom
+Storefront,Products,Product Variants (Size/Color),Done,Selection chips
+Storefront,Products,Stock Tracking & Low Stock,Done,Stock count + threshold alerts
+Storefront,Products,Featured & Bestseller Flags,Done,Boolean toggles
+Storefront,Products,Product Tags & Occasions,Done,Wedding / daily / festive etc.
+Storefront,Products,Fabric Types,Done,Silk / Banarasi / Cotton / Georgette
+Storefront,Products,Product Highlights & Care Instructions,Done,Key selling points
+Storefront,Products,Product Views Tracking,Done,Popularity counter
+Storefront,Products,AR Virtual Try-On,Done,Replicate IDM-VTON AI model
+Storefront,Products,Size Fit Guide Modal,Done,Size charts popup
+Storefront,Products,Back in Stock Alerts,Done,Email notification signup
+Storefront,Search,Algolia Full-Text Search,Done,With facets and filters
+Storefront,Search,Fallback In-Memory Search,Done,When Algolia is disabled
+Storefront,Search,Search Analytics Logging,Done,Track queries + result counts
+Storefront,Search,Command Palette (Cmd+K),Done,Global keyboard search
+Storefront,Search,Debounced Search (180ms),Done,Optimized query timing
+Storefront,Cart,Add/Remove/Update Cart Items,Done,Full cart management
+Storefront,Cart,Cart Persistence (localStorage),Done,Zustand + localStorage
+Storefront,Cart,Mini Cart Drawer,Done,Slide-in sidebar
+Storefront,Cart,Cart Recommendations,Done,Frequently bought together
+Storefront,Cart,Coupon Application & Validation,Done,Code entry + rules engine
+Storefront,Checkout,Shipping Zone Lookup,Done,State/pincode-based rates
+Storefront,Checkout,Free Shipping Threshold,Done,Dynamic per zone
+Storefront,Checkout,Tax Calculation,Done,Configurable percentage
+Storefront,Checkout,COD Fee Option,Done,Extra fee for cash-on-delivery
+Storefront,Checkout,Address Selection + New Address,Done,Saved addresses + inline form
+Storefront,Checkout,Multiple Payment Methods,Done,Razorpay / UPI / COD
+Storefront,Checkout,Stock Decrement on Order,Done,Automatic
+Storefront,Orders,Order History Page,Done,User-specific list
+Storefront,Orders,Order Detail + Tracking,Done,Status + courier info
+Storefront,Orders,Order Cancellation,Done,User-initiated
+Storefront,Orders,Return Requests,Done,With reason + status tracking
+Storefront,Orders,Invoice PDF Download,Done,Via Cloud Functions
+Storefront,Orders,Reorder (Add Previous Items to Cart),Done,One-click reorder
+Storefront,User Account,User Profile (Name/Email/Phone),Done,Editable
+Storefront,User Account,Address Book (CRUD),Done,Multiple saved addresses
+Storefront,User Account,Default Address,Done,Mark as default
+Storefront,User Account,Wishlist,Done,Persistent via Firebase
+Storefront,Reviews,Product Reviews with Ratings,Done,1-5 stars + comments
+Storefront,Reviews,Review Media Upload (Photos/Videos),Done,Firebase Storage
+Storefront,Reviews,Verified Buyer Badge,Done,Based on purchase history
+Storefront,Reviews,Admin Reply Display,Done,Store response shown
+Storefront,Q&A,Product Questions,Done,Customer questions on products
+Storefront,Q&A,Answered Q&A Display,Done,Shows only answered
+Storefront,Recommendations,Frequently Bought Together,Done,Co-purchase analysis
+Storefront,Recommendations,You Might Also Like,Done,Category-based fallback
+Storefront,Recommendations,Recently Viewed Strip,Done,Browsing history
+Storefront,SEO,Dynamic OG Images,Done,Product-specific
+Storefront,SEO,Sitemap Generation,Done,Dynamic sitemap.xml
+Storefront,SEO,Robots.txt,Done,Crawler rules
+Storefront,SEO,Meta Titles & Descriptions,Done,Per page + defaults
+Storefront,SEO,Product Slugs (SEO URLs),Done,Human-readable
+Storefront,Content,Dynamic CMS Pages,Done,About / FAQ / Privacy / Terms
+Storefront,Content,Page Metadata,Done,Custom meta per page
+Storefront,UI,Mega Menu with Categories,Done,2-column layout
+Storefront,UI,Skeleton Loading States,Done,Product card placeholders
+Storefront,UI,Toast Notifications,Done,react-hot-toast
+Storefront,UI,Framer Motion Animations,Done,Throughout
+Storefront,UI,Responsive Mobile-First Design,Done,Tailwind CSS
+Storefront,UI,Hero Carousel,Done,Admin-controlled banners
+Storefront,UI,Announcement Bar,Done,Dynamic top bar
+Storefront,UI,Share Buttons,Done,WhatsApp / Email / Copy Link
+Storefront,UI,Breadcrumb Navigation,Done,Navigate up
+Storefront,Email,Newsletter Subscription,Done,Email collection
+Storefront,Email,Stock Alert Subscriptions,Done,Back-in-stock emails
+Storefront,Integrations,Firebase Auth + Firestore + Storage,Done,Full Firebase stack
+Storefront,Integrations,Algolia Search,Done,Full-text with facets
+Storefront,Integrations,Razorpay Payments,Done,Payment gateway
+Storefront,Integrations,Replicate AI (Try-On),Done,Virtual try-on
+Storefront,Integrations,Google Fonts,Done,Playfair Display + Poppins
+Admin,Dashboard,KPI Cards (Revenue/Orders/Products/Customers),Done,Overview stats
+Admin,Dashboard,Recent Orders Preview,Done,8 items
+Admin,Dashboard,Top Stock Products,Done,6 items
+Admin,Dashboard,Activity Feed,Done,15 recent actions
+Admin,Dashboard,Low Stock Alert Warning,Done,Notification
+Admin,Authentication,Email/Password Login,Done,Firebase Auth
+Admin,Authentication,Google OAuth Login,Done,SSO
+Admin,Products,Product CRUD,Done,Create / Read / Update / Delete
+Admin,Products,Product Images (Multiple),Done,Gallery management
+Admin,Products,Product Variants (SKU/Size/Color/Price),Done,Overrides per variant
+Admin,Products,Bulk Actions,Done,Price adjust / stock set / tag add / delete
+Admin,Products,CSV Import (Slug-Based Upsert),Done,With variant JSON parsing
+Admin,Products,CSV Export,Done,All fields
+Admin,Products,Search + Category Filter,Done,In product list
+Admin,Products,Featured & Bestseller Flags,Done,Toggle
+Admin,Categories,Category CRUD,Done,With image / slug / description
+Admin,Orders,Order List + Search,Done,By order ID / customer name
+Admin,Orders,Status Filter,Done,Placed / confirmed / shipped / delivered / cancelled / refunded
+Admin,Orders,Date Range Filtering,Done,Custom date range
+Admin,Orders,CSV Export,Done,Full order data
+Admin,Orders,Order Detail View,Done,Items / address / tracking / notes
+Admin,Orders,Update Order Status,Done,Status dropdown
+Admin,Orders,Update Payment Status,Done,Pending / paid / failed / refunded
+Admin,Orders,Internal Notes,Done,With actor email + timestamp
+Admin,Orders,Set Tracking Info,Done,Courier + number + URL — auto-marks shipped
+Admin,Orders,Refund (Full/Partial),Done,With reason
+Admin,Orders,Cancel Order,Done,With reason
+Admin,Orders,Invoice PDF Download,Done,Generate + download
+Admin,Customers,Customer List + Search,Done,Name / email / phone
+Admin,Customers,Lifetime Value + Order Count,Done,Per customer stats
+Admin,Customers,Role Management,Done,Admin / customer / editor / fulfilment / viewer
+Admin,Customers,Customer Detail Page,Done,Stats + order history + addresses
+Admin,Coupons,Coupon CRUD,Done,Create / edit / delete
+Admin,Coupons,Percent & Flat Discounts,Done,Both types
+Admin,Coupons,Min Cart / Max Discount / Usage Limits,Done,Full rules engine
+Admin,Coupons,Per-User Limits,Done,Limit per customer
+Admin,Coupons,Expiry Date Scheduling,Done,Time-based activation
+Admin,Coupons,Active/Paused Toggle,Done,Enable/disable
+Admin,Coupons,Usage Report + Redemption Stats,Done,Coupon detail page
+Admin,Coupons,CSV Export (Redemptions),Done,Export usage data
+Admin,Reviews,Review List + Filter,Done,Pending / approved / rejected
+Admin,Reviews,Approve/Reject/Delete,Done,Moderation actions
+Admin,Reviews,Admin Reply with Edit,Done,Store response
+Admin,Reviews,Review Media Display,Done,Images + video
+Admin,Banners,Banner CRUD,Done,Hero slides management
+Admin,Banners,Banner Scheduling,Done,Start/end date range
+Admin,Banners,Active/Paused Toggle,Done,Enable/disable
+Admin,Announcements,Announcement CRUD,Done,Top bar promo text
+Admin,Announcements,Announcement Scheduling,Done,Date-based
+Admin,Inventory,Stock Adjustment + Reason,Done,With audit trail
+Admin,Inventory,Low Stock Alerts,Done,Threshold-based highlighting
+Admin,Inventory,Change History (Before/After),Done,Full audit log
+Admin,Inventory,Per-Product Threshold Override,Done,Custom thresholds
+Admin,Media,Image Upload to Firebase Storage,Done,File browser
+Admin,Media,File Browser + Thumbnails,Done,Grid layout
+Admin,Media,Copy URL / Delete,Done,Management actions
+Admin,Settings,Store Name / Tagline / Contact,Done,Configurable
+Admin,Settings,Currency / Tax % / Low Stock Threshold,Done,Store-wide
+Admin,Settings,Social Links,Done,Instagram / Facebook / Twitter / YouTube
+Admin,Settings,SEO Defaults,Done,Default title + description
+Admin,Analytics,Revenue + Orders + Avg Order Value,Done,Time range presets
+Admin,Analytics,Conversion Funnel,Done,Views → carts → checkouts → paid
+Admin,Analytics,Daily Revenue Chart,Done,Bar chart (scrollable)
+Admin,Analytics,Revenue by Category,Done,Breakdown
+Admin,Analytics,Sales by Region/State,Done,Geographic data
+Admin,Analytics,Top 10 Products by Revenue,Done,With units sold
+Admin,Returns,Return Request List,Done,With status filter
+Admin,Returns,Status Updates,Done,Requested → approved → rejected → received → refunded
+Admin,Audit,Activity Log,Done,500 most recent — who / what / when
+Admin,Content Pages,Page CRUD + Publish Toggle,Done,About / FAQ / Privacy / Terms
+Admin,Shipping,Shipping Zone CRUD,Done,State/pincode-based rates
+Admin,Shipping,Free Shipping Threshold per Zone,Done,Zone-specific
+Admin,Newsletter,Subscriber List + CSV Export,Done,Email / source / date
+Admin,Newsletter,Unsubscribe Action,Done,Remove subscriber
+Admin,Emails,Template Editor (5 Types),Done,order_placed / shipped / delivered / welcome / abandoned_cart
+Admin,Emails,Template Token Placeholders,Done,Dynamic content
+Admin,Q&A,Question Moderation,Done,Pending / answered / rejected
+Admin,Q&A,Answer / Reject / Delete,Done,Admin actions
+Admin,Search Terms,Top Search Terms Analytics,Done,With avg result count
+Admin,Search Terms,Zero-Result Terms,Done,Catalog gap identification
+Admin,Abandoned Carts,Cart Recovery List,Done,Idle > X hours
+Admin,Abandoned Carts,Recovery Email Trigger,Done,Send abandoned cart email
+Admin,Segments,Customer Segmentation,Done,By spend / order count
+Admin,Segments,Segment Preview + CSV Export,Done,Customer list
+Admin,Master Data,Fabrics / Tags / Occasions Lists,Done,Product dropdown values
+Admin,Integrations,Razorpay Config,Done,Credentials management
+Admin,Integrations,Shiprocket Config,Done,Shipping integration
+Admin,Integrations,Meta Pixel Config,Done,Tracking pixel
+Admin,Integrations,Google Merchant Config,Done,Feed management
+Admin,Integrations,Resend Config,Done,Email API
+Admin,Integrations,Algolia Reindex Action,Done,One-click reindex
+Admin,Pagination,All Tables Paginated,Done,Products / orders / customers / coupons / reviews / inventory / newsletter / Q&A / search terms / returns / audit
+Admin,Scripts,seed.mjs — Seed Initial Data,Done,Products + categories
+Admin,Scripts,seed-metadata.mjs — Master Data,Done,Fabrics / tags / occasions
+Admin,Scripts,reindex-algolia.mjs — Search Sync,Done,Bulk reindex
+Admin,Scripts,deploy-rules.mjs — Firestore Rules,Done,Deploy security rules
+Admin,Scripts,deploy-storage-rules.mjs — Storage Rules,Done,Deploy storage rules
+Admin,Scripts,set-admin.mjs — Admin User Setup,Done,Create/elevate admin
+Flutter App,Authentication,Email Sign Up / Sign In,Done,Firebase Auth
+Flutter App,Authentication,Google Sign In,Done,OAuth 2.0
+Flutter App,Authentication,Anonymous/Guest Auth,Done,For checkout
+Flutter App,Authentication,Sign Out,Done,Profile page
+Flutter App,Splash & Onboarding,Animated Splash Screen,Done,Logo pulse + gradient + delay routing
+Flutter App,Splash & Onboarding,3-Slide Onboarding,Done,With skip/next + persistence
+Flutter App,Navigation,Floating Bottom Nav Bar,Done,5 tabs — home / shop / search / cart / account
+Flutter App,Navigation,Go Router (15 Routes),Done,Shell route + deep linking
+Flutter App,Home,Hero Banner Carousel,Done,Auto-rotating with CTA
+Flutter App,Home,Category Stories (Circular),Done,Gradient ring borders
+Flutter App,Home,Featured Products Carousel,Done,Horizontal scroll
+Flutter App,Home,Bestsellers Grid (2-Col),Done,Grid section
+Flutter App,Home,Recently Viewed Carousel,Done,Browsing history
+Flutter App,Home,Value Props Strip,Done,Free shipping / authenticity / returns
+Flutter App,Home,Promo Card,Done,Wedding season themed
+Flutter App,Home,Announcements Banner,Done,In AppBar
+Flutter App,Home,Pull-to-Refresh,Done,RefreshIndicator
+Flutter App,Shop,Product Grid with Filters,Done,Category / fabric / sort
+Flutter App,Shop,Sort Options (5 Types),Done,Featured / price / newest / bestseller
+Flutter App,Shop,Filter Bottom Sheet,Done,Category + fabric pills
+Flutter App,Shop,Active Filter Chips,Done,Removable tags
+Flutter App,Shop,Empty State with Clear Filters,Done,Branded UI
+Flutter App,Product Detail,Full Product Detail Page,Done,Comprehensive layout
+Flutter App,Product Detail,Image Gallery (Swipeable),Done,PageView + dots
+Flutter App,Product Detail,Pinch-to-Zoom Image Viewer,Done,InteractiveViewer fullscreen
+Flutter App,Product Detail,Share Product,Done,Native share sheet
+Flutter App,Product Detail,Color Swatch Picker,Done,Dot swatches with active ring
+Flutter App,Product Detail,Size Pill Selector,Done,Pill-shaped chips
+Flutter App,Product Detail,Quantity Stepper,Done,Circular increment/decrement
+Flutter App,Product Detail,Add to Cart / Buy Now,Done,Sticky bottom bar
+Flutter App,Product Detail,Wishlist Toggle (Heart),Done,Requires auth
+Flutter App,Product Detail,Expandable Description,Done,Read more / show less
+Flutter App,Product Detail,Discount / Bestseller / New Badges,Done,Pill badges
+Flutter App,Product Detail,Stock Indicator,Done,In stock / low stock / out of stock
+Flutter App,Product Detail,Trust Strip,Done,Shipping / returns / authenticity
+Flutter App,Product Detail,Related Products Carousel,Done,Same category
+Flutter App,Product Detail,Reviews with Rating Histogram,Done,Star bars + average
+Flutter App,Product Detail,Verified Buyer Badge,Done,On reviews
+Flutter App,Product Detail,Admin Reply on Reviews,Done,Store response
+Flutter App,Product Detail,Write Review Button,Done,For authenticated users
+Flutter App,Reviews,Write Review Page,Done,5-star + text + images
+Flutter App,Reviews,Image Upload (Up to 3),Done,Firebase Storage
+Flutter App,Reviews,Animated Star Selector,Done,Scale animation
+Flutter App,Reviews,Comment Validation (Min 10 Chars),Done,With counter
+Flutter App,Cart,Add / Remove / Update Items,Done,Full management
+Flutter App,Cart,Cart Persistence,Done,SharedPreferences + Firestore
+Flutter App,Cart,Free Shipping Progress Bar,Done,Gradient card
+Flutter App,Cart,Coupon Code Entry + Apply,Done,Validate via Firestore
+Flutter App,Cart,Coupon Applied Success Chip,Done,With remove
+Flutter App,Cart,Cart Summary (Subtotal/Discount/Shipping),Done,Bottom card
+Flutter App,Cart,Empty Cart State,Done,Branded with CTA
+Flutter App,Cart,Cart Count Badge (AppBar),Done,Live count
+Flutter App,Checkout,Checkout Progress Steps,Done,3-step indicator
+Flutter App,Checkout,Address Selection from Saved,Done,Radio tiles
+Flutter App,Checkout,New Address Entry Form,Done,With validation
+Flutter App,Checkout,Payment Method Toggle,Done,Online (Razorpay) vs COD
+Flutter App,Checkout,Razorpay Payment Integration,Done,Native SDK
+Flutter App,Checkout,COD Support,Done,paymentStatus = cod_pending
+Flutter App,Checkout,Tax Calculation,Done,From store settings
+Flutter App,Checkout,Order Creation + Stock Decrement,Done,Full flow
+Flutter App,Checkout,Guest Checkout,Done,Anonymous + address
+Flutter App,Orders,Orders List Page,Done,Item names as titles
+Flutter App,Orders,Order Detail Page,Done,Comprehensive view
+Flutter App,Orders,Status Timeline with Timestamps,Done,Placed → Confirmed → Shipped → Delivered
+Flutter App,Orders,Cancel Order (with Reason),Done,Dialog + Firestore update
+Flutter App,Orders,Return Request (with Reason),Done,Dialog + status tracking
+Flutter App,Orders,Return Status Banner,Done,Requested / approved / rejected
+Flutter App,Orders,Invoice PDF Download,Done,Professional A4 layout
+Flutter App,Orders,Reorder (All Items to Cart),Done,One-tap
+Flutter App,Orders,Per-Item Write Review Button,Done,On delivered orders
+Flutter App,Orders,Tracking Info + Copy Number,Done,Courier + clipboard
+Flutter App,Profile,Profile Header Card,Done,Gradient burgundy + avatar
+Flutter App,Profile,Quick Stats (Orders/Wishlist/Address),Done,Tappable cards
+Flutter App,Profile,Menu Tiles (Orders/Cart/Addresses),Done,With icons + subtitles
+Flutter App,Profile,Theme Toggle (System/Light/Dark),Done,Bottom sheet picker
+Flutter App,Profile,Sign Out,Done,With confirmation
+Flutter App,Addresses,Addresses List Page,Done,Cards with actions
+Flutter App,Addresses,Add / Edit / Delete Address,Done,Bottom sheet form
+Flutter App,Addresses,Set Default Address,Done,Single default enforced
+Flutter App,Addresses,Address Validation (6-Digit PIN),Done,Form validation
+Flutter App,Wishlist,Wishlist Page,Done,2-column product grid
+Flutter App,Wishlist,Auth Guard,Done,Sign-in prompt
+Flutter App,Wishlist,Empty State,Done,Branded with CTA
+Flutter App,Search,Search Page with Suggestions,Done,Trending + occasion grid
+Flutter App,Search,Debounced Text Search (200ms),Done,Name / fabric / category / color / tags
+Flutter App,Search,Results Count,Done,X results label
+Flutter App,Search,Empty Results State,Done,Branded UI
+Flutter App,Theme,Light Theme (Material 3),Done,Burgundy / gold / cream palette
+Flutter App,Theme,Dark Theme,Done,Charcoal / dark cards / gold accents
+Flutter App,Theme,Theme Mode Persistence,Done,SharedPreferences
+Flutter App,Theme,Custom Typography,Done,Playfair Display + Poppins
+Flutter App,Branding,Android Adaptive Icon (XML Vector),Done,Burgundy bg + gold D medallion
+Flutter App,Branding,Native Splash (Burgundy + Gold),Done,launch_background.xml
+Flutter App,Branding,Brand Monogram Widget (CustomPainter),Done,D with rings + crown pip
+Flutter App,Branding,Brand Text (Reversed P),Done,Signature DRAꟼE lettering
+Flutter App,Tests,Cart State & Notifier Tests (18),Done,Subtotal / count / discount / CRUD / coupon
+Flutter App,Tests,Model Tests (21),Done,CartItem / Address / OrderDoc / Product
+Flutter App,Tests,Invoice & PDF Tests (54),Done,Formatting / data access / PDF smoke
+Flutter App,Tests,Router Tests (8),Done,Routes / params / ShellRoute
+Flutter App,Tests,Theme Tests (14 + 9 Skipped),Done,Constants / tokens / shadow
+Cloud Functions,Email,Order Confirmation Email,Done,onDocumentCreated orders — sends to buyer
+Cloud Functions,Email,Shipping Notification Email,Done,onDocumentUpdated — status → shipped
+Cloud Functions,Email,Delivery Notification Email,Done,onDocumentUpdated — status → delivered
+Cloud Functions,Email,Newsletter Welcome Email,Done,onDocumentCreated newsletter — DRAPE10 promo
+Cloud Functions,Email,Abandoned Cart Email (Callable),Done,Admin-triggered recovery email
+Cloud Functions,Email,Email Infrastructure (Resend + Templates),Done,Handlebars tokens + Firestore templates + built-in defaults
+Cloud Functions,Stock,Back-in-Stock Alert Notifications,Done,onDocumentUpdated — stock 0 → positive
+Cloud Functions,Stock,Subscribe Stock Alert (Callable),Done,Email signup + dedup
+Cloud Functions,Invoice,PDF Invoice Generation (Callable),Done,A4 PDF with pdfkit — auth + admin check
+Cloud Functions,Search,Algolia Auto-Sync (Product Write),Done,onDocumentWritten — create / update / delete
+Cloud Functions,Search,Algolia Index Configuration,Done,Searchable attrs / facets / custom ranking
+Cloud Functions,Search,Reindex Products (Callable Admin),Done,Wipe + rebuild in 500-doc batches
+Cloud Functions,Search,Algolia Client & Record Builder,Done,Lazy init + schema mapping
+Cloud Functions,Notifications,New Order Admin Notification,Done,onDocumentCreated — writes to admin_notifications
+Storefront,Yet To Build,Push Notifications (FCM),Not Started,Web push for order updates
+Storefront,Yet To Build,Product Comparison Page,Not Started,Side-by-side compare
+Storefront,Yet To Build,Multi-Language Support (i18n),Not Started,Hindi / Tamil / etc.
+Storefront,Yet To Build,Progressive Web App (PWA),Not Started,Offline + installable
+Storefront,Yet To Build,Loyalty Points / Rewards Program,Not Started,Points per purchase
+Storefront,Yet To Build,Gift Cards,Not Started,Purchase + redeem
+Storefront,Yet To Build,Bulk / Wholesale Pricing,Not Started,Tiered pricing
+Storefront,Yet To Build,Social Login (Facebook / Apple),Not Started,Additional OAuth providers
+Admin,Yet To Build,Real-Time Dashboard (WebSocket),Not Started,Live order count / revenue
+Admin,Yet To Build,Staff Accounts with Permissions,Not Started,Granular role permissions
+Admin,Yet To Build,Automated Reports (Scheduled Email),Not Started,Weekly / monthly summaries
+Admin,Yet To Build,Bulk Order Status Update,Not Started,Multi-select + update
+Admin,Yet To Build,Product Import from Suppliers,Not Started,API-based catalog sync
+Admin,Yet To Build,A/B Testing for Banners,Not Started,Conversion tracking
+Flutter App,Yet To Build,Push Notifications (FCM),Not Started,Order updates / promos
+Flutter App,Yet To Build,Biometric Login (Fingerprint/Face),Not Started,Local auth
+Flutter App,Yet To Build,Product Barcode Scanner,Not Started,Camera-based lookup
+Flutter App,Yet To Build,Multi-Language Support,Not Started,Hindi / Tamil / etc.
+Flutter App,Yet To Build,Offline Mode,Not Started,Cached products browsing
+Flutter App,Yet To Build,AR Virtual Try-On,Not Started,Like web storefront
+Flutter App,Yet To Build,App Rating Prompt,Not Started,In-app review SDK
+Cloud Functions,Yet To Build,Scheduled Reports (Pub/Sub),Not Started,Automated analytics emails
+Cloud Functions,Yet To Build,Fraud Detection,Not Started,Suspicious order flagging
+Cloud Functions,Yet To Build,Webhook Relay (Shiprocket/Razorpay),Not Started,External service callbacks
